@@ -34,6 +34,10 @@ PRODUCT_SHIPPING_API_LEVEL := 31
 
 $(call inherit-product, $(SRC_TARGET_DIR)/product/non_ab_device.mk)
 
+# Backup
+PRODUCT_PACKAGES += \
+    Seedvault
+
 # Init files and fstab
 PRODUCT_PACKAGES += \
     fstab.qcom \
