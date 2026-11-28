@@ -36,7 +36,8 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/non_ab_device.mk)
 
 # Backup
 PRODUCT_PACKAGES += \
-    Seedvault
+    Seedvault \
+    SettingsProviderOverlaySeedvault
 
 # Init files and fstab
 PRODUCT_PACKAGES += \
