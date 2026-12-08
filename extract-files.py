@@ -40,6 +40,11 @@ blob_fixups: blob_fixups_user_type = {
         .clear_symbol_version('remote_handle_close')
         .clear_symbol_version('remote_handle_invoke')
         .clear_symbol_version('remote_handle_open'),
+    (
+        'vendor/lib64/egl/libGLESv2_adreno.so',
+        'vendor/lib64/hw/vulkan.adreno.so',
+    ): blob_fixup()
+        .binary_regex_replace(b'libadreno_app_profiles.so', b'libadreno_app_prufiles.so'),
     'vendor/lib64/libdpps.so': blob_fixup()
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
     ('vendor/lib64/libhypermotion_core.so', 'vendor/lib64/libsensorlistener.so', 'vendor/lib64/libvdis_core.so'): blob_fixup()
@@ -56,9 +61,9 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('libcodec2_shim.so'),
     'vendor/lib64/nfc_nci_nxpsn.so': blob_fixup()
         .add_needed('libbase_shim.so'),
-    'vendor/lib64/libsec-ril.so': blob_fixup()
+    'vendor/lib64/libsec-ril-impl.so': blob_fixup()
         .binary_regex_replace(b'ril.dds.call.ongoing', b'vendor.calls.slot_id')
-        .sig_replace('60 0E 40 F9 E1 03 15 AA 82 0C 80 52 E3 03 14 AA', '60 0E 40 F9 E1 03 15 AA 82 0C 80 52 30 08 0D D2'),
+        .replace_needed('libril_sem.so', 'libril-samsung.so'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
