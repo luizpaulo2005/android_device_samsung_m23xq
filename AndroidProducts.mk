@@ -14,4 +14,4 @@
 # limitations under the License.
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/custom_m23xq.mk
+    $(LOCAL_DIR)/halcyon_m23xq.mk
