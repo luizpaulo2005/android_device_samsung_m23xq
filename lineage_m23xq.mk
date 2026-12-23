@@ -20,6 +20,7 @@ $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 # Display
 TARGET_SCREEN_HEIGHT := 2408
 TARGET_SCREEN_WIDTH := 1080
+TARGET_SUPPORTED_REFRESH_RATES := 60,120
 
 PRODUCT_NAME := lineage_m23xq
 PRODUCT_DEVICE := m23xq
