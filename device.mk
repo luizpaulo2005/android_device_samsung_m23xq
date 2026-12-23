@@ -72,10 +72,6 @@ PRODUCT_PACKAGES += \
 
 $(call soong_config_set,libinit,vendor_init_lib,//$(LOCAL_PATH):libinit_samsung_m23xq)
 
-# Argos QoS
-PRODUCT_PACKAGES += \
-    argosd
-
 # Audio
 PRODUCT_PACKAGES += \
     android.hardware.audio.service \
@@ -318,8 +314,9 @@ PRODUCT_PACKAGES += \
 # RIL
 ifneq ($(TARGET_IS_WIFI-ONLY),true)
 PRODUCT_PACKAGES += \
-    android.hardware.radio-service.samsung \
-    secril_config_svc
+    libsec-ril \
+    secril_config_svc \
+    sehradiomanager
 endif
 
 # RIL - IMS
